@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "patchfleet"
+version = "0.1.0"
+description = "Parallel multi-repo Python code-migration swarm with LibCST codemods, isolated Git worktree testing, git-bisect culprit isolation, DuckDB ledger, and stopcast conformal governance."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Emanuel Telles Chaves" }
+]
+keywords = [
+  "codemod",
+  "libcst",
+  "code-migration",
+  "pydantic",
+  "git-bisect",
+  "duckdb",
+  "conformal-prediction",
+  "coding-agents",
+]
+dependencies = [
+  "libcst>=1.4",
+  "duckdb>=1.1",
+  "typer>=0.12",
+  "rich>=13.9",
+  "pydantic>=2.9",
+  "stopcast @ git+https://github.com/etelleschaves/stopcast.git",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.8",
+]
+
+[project.scripts]
+patchfleet = "patchfleet.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/patchfleet"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/patchfleet/cli.py" = ["B008"]

@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local benchmark clones, worktrees, and DuckDB databases
+/repos/
+/worktrees/
+*.duckdb
+*.duckdb.wal
+.DS_Store
+.env
+.env.*
