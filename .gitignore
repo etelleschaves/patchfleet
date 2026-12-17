@@ -8,9 +8,11 @@ build/
 .pytest_cache/
 .ruff_cache/
 
-# Local benchmark clones, worktrees, and DuckDB databases
+# Local benchmark clones, worktrees, generated HTML, and DuckDB databases
 /repos/
+/repos_bench/
 /worktrees/
+artifacts/migration_report.html
 *.duckdb
 *.duckdb.wal
 .DS_Store

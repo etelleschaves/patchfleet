@@ -71,6 +71,8 @@ class ScanSummary:
 class TestRunResult:
     """Structured outcome of running a repository's test suite in an isolated worktree."""
 
+    __test__ = False
+
     passed: bool
     exit_code: int
     duration_sec: float
